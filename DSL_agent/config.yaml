@@ -1,0 +1,27 @@
+# 智能客服机器人配置
+system:
+  name: "智能客服机器人"
+  version: "1.0.0"
+  description: "融合DSL规则引擎与LLM的智能客服系统"
+
+api:
+  deepseek:
+    base_url: "https://api.deepseek.com/v1"
+    model: "deepseek-chat"
+    timeout: 30
+    max_retries: 3
+
+dsl:
+  scripts_directory: "dsl_scripts"
+  max_rules_per_script: 50
+  enable_reload: true
+
+history:
+  max_conversation_length: 20
+  save_directory: "conversation_history"
+  auto_save: true
+
+logging:
+  level: "INFO"
+  file: "chatbot.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

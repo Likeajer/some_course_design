@@ -1,0 +1,305 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l1",
+        "name": "明光桥北",
+        "description": "公交车站"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3490483, 39.9571831 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l2",
+        "name": "中国邮政",
+        "description": "邮政信箱"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3492655, 39.9599047 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l3",
+        "name": "毛主席像",
+        "description": "毛主席雕像"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3506977, 39.9598167 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l4",
+        "name": "北京师范大学东门",
+        "description": "学校东门入口"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.364215, 39.9604885 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l5",
+        "name": "北京师范大学南门",
+        "description": "学校南门入口"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3605322, 39.9568054 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l6",
+        "name": "零壹时光咖啡馆",
+        "description": "校园咖啡馆"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3505065, 39.9582958 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l7",
+        "name": "南区超市",
+        "description": "校园超市"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3510136, 39.9581307 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l8",
+        "name": "中国移动",
+        "description": "移动营业厅"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3510298, 39.9580455 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l9",
+        "name": "二手书店",
+        "description": "二手书籍销售"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3510448, 39.9579667 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l10",
+        "name": "西门",
+        "description": "学校西门入口"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.349121, 39.9597842 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l11",
+        "name": "游泳馆",
+        "description": "校园游泳馆"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3545368, 39.9604626 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l12",
+        "name": "球类馆",
+        "description": "球类运动场馆"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3539088, 39.9608008 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l13",
+        "name": "北京邮电大学出版社",
+        "description": "出版社大楼"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3547931, 39.9568855 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l14",
+        "name": "马记粤式快餐",
+        "description": "粤式快餐店"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3538842, 39.9568094 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l15",
+        "name": "北师大小西门",
+        "description": "学校小西门入口"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.355258, 39.9579268 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l16",
+        "name": "北师大北门",
+        "description": "学校北门入口"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.361954, 39.9638251 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l17",
+        "name": "北师大西门",
+        "description": "学校西门入口"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3551218, 39.9613076 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l18",
+        "name": "Isaac Newton",
+        "description": "牛顿雕像"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3510936, 39.9621793 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l19",
+        "name": "楼上楼茶餐厅",
+        "description": "中式茶餐厅"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.352893, 39.961991 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l20",
+        "name": "麦当劳",
+        "description": "快餐店"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3513657, 39.9622611 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l21",
+        "name": "便利蜂",
+        "description": "便利店"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.349096, 39.9633892 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l22",
+        "name": "音乐喷泉",
+        "description": "校园音乐喷泉"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3516116, 39.9598892 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l23",
+        "name": "京东物流",
+        "description": "快递服务点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3522194, 39.9635481 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l24",
+        "name": "顺丰快递",
+        "description": "快递服务点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3521277, 39.9635479 ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "l25",
+        "name": "李白烈士雕像",
+        "description": "李白烈士雕像"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [ 116.3530025, 39.9595384 ]
+      }
+    }
+  ]
+}

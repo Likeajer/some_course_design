@@ -1,0 +1,20 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime / local outputs
+*.log
+*.sqlite3
+
+# Course artifacts (optional, keep repo focused on source code)
+*.docx
+*.zip
+*.mp4
