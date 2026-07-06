@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.venv/
+
+# Keep this lite repo public-safe.
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+*.adapter
+*.jsonl
+
+data/
+datasets/
+outputs/
+outputs_DMAD/
+logs/
+runs/
+checkpoints/
+models/
+
+*.docx
+*.pdf
+*.log
+
