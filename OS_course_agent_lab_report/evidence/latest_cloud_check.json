@@ -1,0 +1,1197 @@
+﻿[
+  {
+    "task_id": "LAB0-T1",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB0-T1-20260525213000.result.json",
+    "mtime": "2026-05-25 21:34:13 +0800",
+    "status": "PASS",
+    "summary": "LAB0-T1 completed. Null pointer dereference triggers SIGSEGV (exit 139). analysis.md documents CPU exception → kernel trap → signal delivery chain.",
+    "build_status": "PASS",
+    "tests_status": "SKIPPED",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab0-t1/lab0_t1_exception.c",
+      "/home/long/codeAgent/projects/lab0-t1/compile.log",
+      "/home/long/codeAgent/projects/lab0-t1/run.log",
+      "/home/long/codeAgent/projects/lab0-t1/analysis.md",
+      "/home/long/codeAgent/projects/lab0-t1/prompt_record.md"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB0-T1-20260525213000",
+      "machine_status": "READY",
+      "long_status": "PASS",
+      "long_summary": "LAB0-T1 completed. Null pointer dereference triggers SIGSEGV (exit 139). analysis.md documents CPU exception → kernel trap → signal delivery chain.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB0-T1-20260525213000.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB0-T1-20260525213000/release_gate.json",
+      "release_gate_status": "READY",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260525_213413_processed_LAB0-T1-20260525213000.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB0-T2",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB0-T2-SLEEP-IO-202605262008.result.json",
+    "mtime": "2026-05-26 20:10:05 +0800",
+    "status": "PASS",
+    "summary": "LAB0-T2 休眠与持久化I/O：编译成功，运行时5秒休眠验证通过，终端输出与output.txt内容一致，cat/hexdump验证通过。",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab0-t2/rCore-Tutorial-v3/lab0_t2.c",
+      "/home/long/codeAgent/projects/lab0-t2/rCore-Tutorial-v3/compile.log",
+      "/home/long/codeAgent/projects/lab0-t2/rCore-Tutorial-v3/run.log",
+      "/home/long/codeAgent/projects/lab0-t2/rCore-Tutorial-v3/output.txt"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB0-T2-SLEEP-IO-202605262008",
+      "machine_status": "DRAFT",
+      "long_status": "PASS",
+      "long_summary": "LAB0-T2 休眠与持久化I/O：编译成功，运行时5秒休眠验证通过，终端输出与output.txt内容一致，cat/hexdump验证通过。",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB0-T2-SLEEP-IO-202605262008.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB0-T2-SLEEP-IO-202605262008/release_gate.json",
+      "release_gate_status": "DRAFT",
+      "queued_paths": [],
+      "archive_paths": [],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB1-T2",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB1-T2-20260524113615.result.json",
+    "mtime": "2026-05-24 11:36:55 +0800",
+    "status": "PASS",
+    "summary": "使用 nanosleep() 实现 5 秒休眠，前后时间戳差值 5.000097 秒，符合验收标准。进程阻塞状态说明已打印。",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab1-t2/lab1_t2.c",
+      "/home/long/codeAgent/projects/lab1-t2/compile.log",
+      "/home/long/codeAgent/projects/lab1-t2/run.log"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB1-T2-20260524113615",
+      "machine_status": "DRAFT",
+      "long_status": "PASS",
+      "long_summary": "使用 nanosleep() 实现 5 秒休眠，前后时间戳差值 5.000097 秒，符合验收标准。进程阻塞状态说明已打印。",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB1-T2-20260524113615.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "WARN",
+      "schema_issue_count": 2,
+      "schema_issues": [
+        {
+          "code": "empty_evidence_file",
+          "severity": "P2",
+          "message": "Evidence file is empty: /home/long/codeAgent/projects/lab1-t2/compile.log"
+        },
+        {
+          "code": "empty_build_log",
+          "severity": "P2",
+          "message": "build.log_ref is empty: /home/long/codeAgent/projects/lab1-t2/compile.log"
+        }
+      ],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB1-T2-20260524113615/release_gate.json",
+      "release_gate_status": "DRAFT",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260524_113655_processed_LAB1-T2-20260524113615.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB2-T2",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB2-T2-20260527132200.result.json",
+    "mtime": "2026-05-27 14:11:16 +0800",
+    "status": "PASS",
+    "summary": "LAB2-T2 syscall count and completion-time test suite implemented successfully. Kernel extended with syscall_times[412] array and start_time_ms per task; sys_get_taskinfo updated to return these. Three test apps created and verified in QEMU: I/O-heavy shows high open/close/write counts (40/40/38/20), compute-heavy shows near-zero (0/0/0/13), frequent-syscall shows get_time+getpid=1000 each. All acceptance criteria satisfied.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab2-t2/rCore-Tutorial-v3/compile.log",
+      "/home/long/codeAgent/projects/lab2-t2/rCore-Tutorial-v3/run_io.log",
+      "/home/long/codeAgent/projects/lab2-t2/rCore-Tutorial-v3/run_calc.log",
+      "/home/long/codeAgent/projects/lab2-t2/rCore-Tutorial-v3/run_syscall.log",
+      "/home/long/codeAgent/projects/lab2-t2/rCore-Tutorial-v3/test_report.md",
+      "/home/long/codeAgent/projects/lab2-t2/rCore-Tutorial-v3/prompt_record.md",
+      "/home/long/codeAgent/projects/lab2-t2/rCore-Tutorial-v3/terminal_verification.md",
+      "/home/long/codeAgent/projects/lab2-t2/rCore-Tutorial-v3/os_principle_analysis.md"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB2-T2-20260527132200",
+      "machine_status": "DRAFT",
+      "long_status": "PASS",
+      "long_summary": "LAB2-T2 syscall count and completion-time test suite implemented successfully. Kernel extended with syscall_times[412] array and start_time_ms per task; sys_get_taskinfo updated to return these. Three test apps created and verified in QEMU: I/O-heavy shows high open/close/write counts (40/40/38/20), compute-heavy shows near-zero (0/0/0/13), frequent-syscall shows get_time+getpid=1000 each. All acceptance criteria satisfied.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB2-T2-20260527132200.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "WARN",
+      "schema_issue_count": 1,
+      "schema_issues": [
+        {
+          "code": "missing_build_success_marker",
+          "severity": "P2",
+          "message": "build.log_ref should contain COMPILE_SUCCESS for successful builds: /home/long/codeAgent/projects/lab2-t2/rCore-Tutorial-v3/compile.log"
+        }
+      ],
+      "release_gate_path": null,
+      "release_gate_status": null,
+      "queued_paths": [
+        "/srv/oslab/bridge/to_long/LAB2-T2-20260527132200.execute.json"
+      ],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260527_141116_processed_LAB2-T2-20260527132200.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB3-T1",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB3-T1-202605271603.result.json",
+    "mtime": "2026-05-27 16:03:39 +0800",
+    "status": "PASS",
+    "summary": "LAB3-T1 时钟中断 + FPU 抢占验证。编译通过，3 组 QEMU 测试全部 PASS。核心代码（timer.rs, trap/mod.rs 时钟中断路径）完整，时钟中断定时器唤醒通过 sleep(100) 验证，FPU 上下文切换通过 fp_test 5 轮验证。",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab3-t1/sleep_simple_qemu_result.json",
+      "/home/long/codeAgent/projects/lab3-t1/sleep_qemu_result.json",
+      "/home/long/codeAgent/projects/lab3-t1/fp_test_qemu_result.json",
+      "/home/long/codeAgent/projects/lab3-t1/compile_all.log"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB3-T1-202605271603",
+      "machine_status": "INVALID_BRIDGE_SOURCE",
+      "long_status": "PASS",
+      "long_summary": "LAB3-T1 时钟中断 + FPU 抢占验证。编译通过，3 组 QEMU 测试全部 PASS。核心代码（timer.rs, trap/mod.rs 时钟中断路径）完整，时钟中断定时器唤醒通过 sleep(100) 验证，FPU 上下文切换通过 fp_test 5 轮验证。",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB3-T1-202605271603.result.json",
+      "long_result_owner": "root",
+      "long_result_source_valid": false,
+      "schema_verdict": "FAIL",
+      "schema_issue_count": 4,
+      "schema_issues": [
+        {
+          "code": "wrong_file_owner",
+          "severity": "P1",
+          "message": "Bridge result files in from_long must be owned by long, got owner=root"
+        },
+        {
+          "code": "pass_without_commands",
+          "severity": "P1",
+          "message": "PASS result must include command evidence"
+        },
+        {
+          "code": "missing_build_success_marker",
+          "severity": "P2",
+          "message": "build.log_ref should contain COMPILE_SUCCESS for successful builds: compile_all.log"
+        },
+        {
+          "code": "missing_tests_log_ref",
+          "severity": "P1",
+          "message": "tests.status=PASS requires log_ref"
+        }
+      ],
+      "release_gate_path": null,
+      "release_gate_status": null,
+      "queued_paths": [],
+      "archive_paths": [],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB5-T3",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB5-T3-20260524123001.result.json",
+    "mtime": "2026-05-24 13:12:32 +0800",
+    "status": "PASS",
+    "summary": "多线程 vs 多进程性能对比完成：两者执行耗时相近(1.05s)，多进程minor page faults更多(238 vs 85)因地址空间创建，TLB刷新是多进程切换主要代价；多线程最大RSS更高(1792KB vs 1408KB)因共享地址空间",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab5-t3/mt_test.c",
+      "/home/long/codeAgent/projects/lab5-t3/mp_test.c",
+      "/home/long/codeAgent/projects/lab5-t3/compile_mt.log",
+      "/home/long/codeAgent/projects/lab5-t3/compile_mp.log",
+      "/home/long/codeAgent/projects/lab5-t3/mt_time.txt",
+      "/home/long/codeAgent/projects/lab5-t3/mp_time.txt",
+      "/home/long/codeAgent/projects/lab5-t3/analysis.md"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB5-T3-20260524123001",
+      "machine_status": "READY",
+      "long_status": "PASS",
+      "long_summary": "多线程 vs 多进程性能对比完成：两者执行耗时相近(1.05s)，多进程minor page faults更多(238 vs 85)因地址空间创建，TLB刷新是多进程切换主要代价；多线程最大RSS更高(1792KB vs 1408KB)因共享地址空间",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB5-T3-20260524123001.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB5-T3-20260524123001/release_gate.json",
+      "release_gate_status": "READY",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260524_123217_processed_LAB5-T3-20260524123001.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB6-T2",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB6-T2-20260524155401.result.json",
+    "mtime": "2026-05-24 15:59:19 +0800",
+    "status": "PASS",
+    "summary": "20 级深目录树创建并验证通过；叶子文件写入→重新打开→验证内容通过；ENOENT/EEXIST/ENAMETOOLONG 异常测试通过；编译 EXIT_CODE=0 COMPILE_SUCCESS；运行 EXIT=0",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab6-t2/lab6_t2.c",
+      "/home/long/codeAgent/projects/lab6-t2/compile.log",
+      "/home/long/codeAgent/projects/lab6-t2/run.log"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB6-T2-20260524155401",
+      "machine_status": "READY",
+      "long_status": "PASS",
+      "long_summary": "20 级深目录树创建并验证通过；叶子文件写入→重新打开→验证内容通过；ENOENT/EEXIST/ENAMETOOLONG 异常测试通过；编译 EXIT_CODE=0 COMPILE_SUCCESS；运行 EXIT=0",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB6-T2-20260524155401.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB6-T2-20260524155401/release_gate.json",
+      "release_gate_status": "READY",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260524_155919_processed_LAB6-T2-20260524155401.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB7-T2",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB7-T2-202605271730.result.json",
+    "mtime": "2026-05-27 17:37:54 +0800",
+    "status": "PASS",
+    "summary": "LAB7-T2 同步原语 (mutex/condvar/semaphore) 验证通过。修复编译污染后使用全新二进制 (sha256:7b64c379)，5 组 QEMU 测试全部标记匹配 PASS。编译 0 errors。",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": null,
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab7-t2/compile.log",
+      "/home/long/codeAgent/projects/lab7-t2/evidence/adder_mutex_spin_fast_result.json",
+      "/home/long/codeAgent/projects/lab7-t2/evidence/adder_mutex_blocking_fast_result.json",
+      "/home/long/codeAgent/projects/lab7-t2/evidence/condsync_condvar_final_result.json",
+      "/home/long/codeAgent/projects/lab7-t2/evidence/condsync_sem_final_result.json",
+      "/home/long/codeAgent/projects/lab7-t2/evidence/sync_sem_final_result.json"
+    ],
+    "known_risks": null,
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB7-T2-202605271730",
+      "machine_status": "INVALID_BRIDGE_SOURCE",
+      "long_status": "PASS",
+      "long_summary": "LAB7-T2 同步原语 (mutex/condvar/semaphore) 验证通过。修复编译污染后使用全新二进制 (sha256:7b64c379)，5 组 QEMU 测试全部标记匹配 PASS。编译 0 errors。",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB7-T2-202605271730.result.json",
+      "long_result_owner": "root",
+      "long_result_source_valid": false,
+      "schema_verdict": "FAIL",
+      "schema_issue_count": 10,
+      "schema_issues": [
+        {
+          "code": "wrong_file_owner",
+          "severity": "P1",
+          "message": "Bridge result files in from_long must be owned by long, got owner=root"
+        },
+        {
+          "code": "missing_changed_files",
+          "severity": "P1",
+          "message": "Missing required result field: changed_files"
+        },
+        {
+          "code": "missing_commands",
+          "severity": "P1",
+          "message": "Missing required result field: commands"
+        },
+        {
+          "code": "missing_runtime",
+          "severity": "P1",
+          "message": "Missing required result field: runtime"
+        },
+        {
+          "code": "missing_known_risks",
+          "severity": "P1",
+          "message": "Missing required result field: known_risks"
+        },
+        {
+          "code": "missing_suggestions",
+          "severity": "P1",
+          "message": "Missing required result field: suggestions"
+        },
+        {
+          "code": "missing_next_actions",
+          "severity": "P1",
+          "message": "Missing required result field: next_actions"
+        },
+        {
+          "code": "pass_without_commands",
+          "severity": "P1",
+          "message": "PASS result must include command evidence"
+        },
+        {
+          "code": "missing_build_success_marker",
+          "severity": "P2",
+          "message": "build.log_ref should contain COMPILE_SUCCESS for successful builds: compile.log"
+        },
+        {
+          "code": "missing_tests_log_ref",
+          "severity": "P1",
+          "message": "tests.status=PASS requires log_ref"
+        }
+      ],
+      "release_gate_path": null,
+      "release_gate_status": null,
+      "queued_paths": [],
+      "archive_paths": [],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB0-T3",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB0-T3-REVERIFY-20260525224500.result.json",
+    "mtime": "2026-05-25 22:45:43 +0800",
+    "status": "PASS",
+    "summary": "LAB0-T3 reverify complete. Compile PASS (EXIT_CODE=0, COMPILE_SUCCESS). 3 runs with ITERATIONS=100000, Expected=300000. Run1: Actual=295568, Lost=4432; Run2: Actual=300000, Lost=0; Run3: Actual=297641, Lost=2359. Lost updates confirmed in 2 of 3 runs. result.txt persisted and verified via hexdump. All 9 evidence files generated.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab0-t3-reverify/compile.log",
+      "/home/long/codeAgent/projects/lab0-t3-reverify/run1.log",
+      "/home/long/codeAgent/projects/lab0-t3-reverify/run2.log",
+      "/home/long/codeAgent/projects/lab0-t3-reverify/run3.log",
+      "/home/long/codeAgent/projects/lab0-t3-reverify/result.txt",
+      "/home/long/codeAgent/projects/lab0-t3-reverify/verify_persist.log",
+      "/home/long/codeAgent/projects/lab0-t3-reverify/prompt_record.md",
+      "/home/long/codeAgent/projects/lab0-t3-reverify/terminal_verification.md"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB0-T3-REVERIFY-20260525224500",
+      "machine_status": "READY",
+      "long_status": "PASS",
+      "long_summary": "LAB0-T3 reverify complete. Compile PASS (EXIT_CODE=0, COMPILE_SUCCESS). 3 runs with ITERATIONS=100000, Expected=300000. Run1: Actual=295568, Lost=4432; Run2: Actual=300000, Lost=0; Run3: Actual=297641, Lost=2359. Lost updates confirmed in 2 of 3 runs. result.txt persisted and verified via hexdump. All 9 evidence files generated.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB0-T3-REVERIFY-20260525224500.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB0-T3-REVERIFY-20260525224500/release_gate.json",
+      "release_gate_status": "READY",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260525_224543_processed_LAB0-T3-REVERIFY-20260525224500.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB1-T3",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB1-T3-REVERIFY-20260526001300.result.json",
+    "mtime": "2026-05-26 00:16:55 +0800",
+    "status": "PASS",
+    "summary": "LAB1-T3 reverify complete. Fixed compile.log (EXIT_CODE=0, COMPILE_SUCCESS), backtrace shows 4-layer chain (func_c->func_b->func_a->main), addr2line resolves all static offsets to source file:line. All 6 evidence files generated.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab1-t3-reverify/compile.log",
+      "/home/long/codeAgent/projects/lab1-t3-reverify/run.log",
+      "/home/long/codeAgent/projects/lab1-t3-reverify/addr2line.log",
+      "/home/long/codeAgent/projects/lab1-t3-reverify/prompt_record.md",
+      "/home/long/codeAgent/projects/lab1-t3-reverify/terminal_verification.md",
+      "/home/long/codeAgent/projects/lab1-t3-reverify/os_principle_analysis.md"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB1-T3-REVERIFY-20260526001300",
+      "machine_status": "DRAFT",
+      "long_status": "PASS",
+      "long_summary": "LAB1-T3 reverify complete. Fixed compile.log (EXIT_CODE=0, COMPILE_SUCCESS), backtrace shows 4-layer chain (func_c->func_b->func_a->main), addr2line resolves all static offsets to source file:line. All 6 evidence files generated.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB1-T3-REVERIFY-20260526001300.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB1-T3-REVERIFY-20260526001300/release_gate.json",
+      "release_gate_status": "DRAFT",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260526_001655_processed_LAB1-T3-REVERIFY-20260526001300.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB3-T3",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB3-T3-REWORK-20260527004400.result.json",
+    "mtime": "2026-05-27 00:56:54 +0800",
+    "status": "PASS",
+    "summary": "LAB3-T3 compute_heavy rework: loop increased from 5M to 100M iterations. compute_heavy: user_us=561094, kernel_us=86013, ratio=6.52:1 > 5:1, VERIFIED. syscall_heavy: user_us=6762268, kernel_us=3791608, kernel_time=36% significant, VERIFIED. No kernel panic. All acceptance criteria met.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab3-t3/rCore-Tutorial-v3/compile.log",
+      "/home/long/codeAgent/projects/lab3-t3/rCore-Tutorial-v3/run_compute100M.log",
+      "/home/long/codeAgent/projects/lab3-t3/rCore-Tutorial-v3/run_syscall.log",
+      "/home/long/codeAgent/projects/lab3-t3/rCore-Tutorial-v3/terminal_verification.md",
+      "/home/long/codeAgent/projects/lab3-t3/rCore-Tutorial-v3/os_principle_analysis.md",
+      "/home/long/codeAgent/projects/lab3-t3/rCore-Tutorial-v3/prompt_record.md",
+      "/home/long/codeAgent/projects/lab3-t3/rCore-Tutorial-v3/user/src/bin/compute_heavy.rs",
+      "/home/long/codeAgent/projects/lab3-t3/rCore-Tutorial-v3/user/target/riscv64gc-unknown-none-elf/release/fs.img"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB3-T3-REWORK-20260527004400",
+      "machine_status": "BLOCKED",
+      "long_status": "PASS",
+      "long_summary": "LAB3-T3 compute_heavy rework: loop increased from 5M to 100M iterations. compute_heavy: user_us=561094, kernel_us=86013, ratio=6.52:1 > 5:1, VERIFIED. syscall_heavy: user_us=6762268, kernel_us=3791608, kernel_time=36% significant, VERIFIED. No kernel panic. All acceptance criteria met.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB3-T3-REWORK-20260527004400.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "FAIL",
+      "schema_issue_count": 2,
+      "schema_issues": [
+        {
+          "code": "missing_evidence_path",
+          "severity": "P1",
+          "message": "Evidence path does not exist: /home/long/codeAgent/projects/lab3-t3/rCore-Tutorial-v3/user/target/riscv64gc-unknown-none-elf/release/fs.img"
+        },
+        {
+          "code": "missing_build_success_marker",
+          "severity": "P2",
+          "message": "build.log_ref should contain COMPILE_SUCCESS for successful builds: /home/long/codeAgent/projects/lab3-t3/rCore-Tutorial-v3/compile.log"
+        }
+      ],
+      "release_gate_path": null,
+      "release_gate_status": null,
+      "queued_paths": [
+        "/srv/oslab/bridge/to_long/LAB3-T3-REWORK-20260527004400.execute.json"
+      ],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260527_005654_processed_LAB3-T3-REWORK-20260527004400.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB5-T5",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB5-T5-RR-COMPARE-V2-20260527020800.result.json",
+    "mtime": "2026-05-27 02:15:26 +0800",
+    "status": "PASS",
+    "summary": "RR vs Stride 重做完成：os.bin SHA256 不同（RR=2ee6caa5..., Stride=0062d1e5...），RR FIFO 下 LOW pid=4 先于 HIGH pid=3 完成（无优先级），Stride 下 HIGH pid=3 先于 LOW pid=4 完成（有优先级）",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab5-t5/rCore-Tutorial-v3/os/compile.rr.log",
+      "/home/long/codeAgent/projects/lab5-t5/rCore-Tutorial-v3/os/compile.stride.log",
+      "/home/long/codeAgent/projects/lab5-t5/rCore-Tutorial-v3/os/run.rr.log",
+      "/home/long/codeAgent/projects/lab5-t5/rCore-Tutorial-v3/os/run.stride.log",
+      "/home/long/codeAgent/projects/lab5-t5/rCore-Tutorial-v3/os/qemu.rr.json",
+      "/home/long/codeAgent/projects/lab5-t5/rCore-Tutorial-v3/os/qemu.stride.json",
+      "/home/long/codeAgent/projects/lab5-t5/rCore-Tutorial-v3/os/os.bin.rr.sha256",
+      "/home/long/codeAgent/projects/lab5-t5/rCore-Tutorial-v3/os/os.bin.stride.sha256"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB5-T5-RR-COMPARE-V2-20260527020800",
+      "machine_status": "DRAFT",
+      "long_status": "PASS",
+      "long_summary": "RR vs Stride 重做完成：os.bin SHA256 不同（RR=2ee6caa5..., Stride=0062d1e5...），RR FIFO 下 LOW pid=4 先于 HIGH pid=3 完成（无优先级），Stride 下 HIGH pid=3 先于 LOW pid=4 完成（有优先级）",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB5-T5-RR-COMPARE-V2-20260527020800.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB5-T5-RR-COMPARE-V2-20260527020800/release_gate.json",
+      "release_gate_status": "DRAFT",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260527_021526_processed_LAB5-T5-RR-COMPARE-V2-20260527020800.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB6-T3",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB6-T3-REWORK-20260525224200.result.json",
+    "mtime": "2026-05-25 22:42:53 +0800",
+    "status": "PASS",
+    "summary": "LAB6-T3 rework complete. All 3 fixes applied: symlink+lstat demo, programmatic cross-check, directory stats. Compile 0 warnings. Run output confirms lstat vs stat difference and cross-check ALL PASS. All 5 evidence files generated.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab6-t3-rework/compile.log",
+      "/home/long/codeAgent/projects/lab6-t3-rework/run.log",
+      "/home/long/codeAgent/projects/lab6-t3-rework/lab6_12_3_stat.c",
+      "/home/long/codeAgent/projects/lab6-t3-rework/prompt_record.md",
+      "/home/long/codeAgent/projects/lab6-t3-rework/terminal_verification.md",
+      "/home/long/codeAgent/projects/lab6-t3-rework/os_principle_analysis.md"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB6-T3-REWORK-20260525224200",
+      "machine_status": "READY",
+      "long_status": "PASS",
+      "long_summary": "LAB6-T3 rework complete. All 3 fixes applied: symlink+lstat demo, programmatic cross-check, directory stats. Compile 0 warnings. Run output confirms lstat vs stat difference and cross-check ALL PASS. All 5 evidence files generated.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB6-T3-REWORK-20260525224200.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB6-T3-REWORK-20260525224200/release_gate.json",
+      "release_gate_status": "READY",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260525_224253_processed_LAB6-T3-REWORK-20260525224200.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB7-T3",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB7-T3-REWORK-20260527023700.result.json",
+    "mtime": "2026-05-27 02:41:43 +0800",
+    "status": "PARTIAL",
+    "summary": "Fix applied: count_pipes() now uses pure char scan instead of calling tokenize(). Compilation PASS (0 warnings, EXIT_CODE=0). Tests 1/2/4/5 PASS. Test 3 (printf multi-pipe) produces 0 due to shell escape-sequence non-interpretation of \\n in piped echo context; multi-pipe logic verified working via alternative commands (ls | grep a | wc -l = 6, cat /etc/passwd | grep root | wc -l = 1).",
+    "build_status": "PASS",
+    "tests_status": "PARTIAL",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab7-t3/lab7_t3_shell.c",
+      "/home/long/codeAgent/projects/lab7-t3/compile.log",
+      "/home/long/codeAgent/projects/lab7-t3/run.log",
+      "/home/long/codeAgent/projects/lab7-t3/prompt_record.md",
+      "/home/long/codeAgent/projects/lab7-t3/terminal_verification.md",
+      "/home/long/codeAgent/projects/lab7-t3/os_principle_analysis.md"
+    ],
+    "known_risks": [
+      "Test 3 acceptance criterion (printf a\\nb\\nc\\n | grep a | wc -l = 1) not met in piped-echo context because shell does not expand \\n escape sequences - produces 0 instead. Multi-pipe logic itself is verified correct via alternative commands."
+    ],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB7-T3-REWORK-20260527023700",
+      "machine_status": "BLOCKED",
+      "long_status": "PARTIAL",
+      "long_summary": "Fix applied: count_pipes() now uses pure char scan instead of calling tokenize(). Compilation PASS (0 warnings, EXIT_CODE=0). Tests 1/2/4/5 PASS. Test 3 (printf multi-pipe) produces 0 due to shell escape-sequence non-interpretation of \\n in piped echo context; multi-pipe logic verified working via alternative commands (ls | grep a | wc -l = 6, cat /etc/passwd | grep root | wc -l = 1).",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB7-T3-REWORK-20260527023700.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": null,
+      "release_gate_status": null,
+      "queued_paths": [
+        "/srv/oslab/bridge/to_long/LAB7-T3-REWORK-20260527023700.execute.json"
+      ],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260527_024143_processed_LAB7-T3-REWORK-20260527023700.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB2-T4",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB2-T4-20260527024600.result.json",
+    "mtime": "2026-05-27 02:52:24 +0800",
+    "status": "PASS",
+    "summary": "LAB2-T4 get_taskinfo syscall runtime verification PASS. QEMU ran taskinfo_test successfully with sys_get_taskinfo returned: 0, buf[0]=0x0 (tid=0, initial task), buf[1]=0x325f6b736174 (\"task_2\" in ASCII), no kernel panic, no segfault. Compilation succeeded for both kernel and user. All acceptance criteria met.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab2-t4/rCore-Tutorial-v3/os/compile.log",
+      "/home/long/codeAgent/projects/lab2-t4/rCore-Tutorial-v3/user/compile_user.log",
+      "/home/long/codeAgent/projects/lab2-t4/rCore-Tutorial-v3/fsimg.log",
+      "/home/long/codeAgent/projects/lab2-t4/rCore-Tutorial-v3/run.log",
+      "/home/long/codeAgent/projects/lab2-t4/rCore-Tutorial-v3/run.log.clean",
+      "/home/long/codeAgent/projects/lab2-t4/rCore-Tutorial-v3/qemu_result.json",
+      "/home/long/codeAgent/projects/lab2-t4/rCore-Tutorial-v3/prompt_record.md",
+      "/home/long/codeAgent/projects/lab2-t4/rCore-Tutorial-v3/terminal_verification.md"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB2-T4-20260527024600",
+      "machine_status": "DRAFT",
+      "long_status": "PASS",
+      "long_summary": "LAB2-T4 get_taskinfo syscall runtime verification PASS. QEMU ran taskinfo_test successfully with sys_get_taskinfo returned: 0, buf[0]=0x0 (tid=0, initial task), buf[1]=0x325f6b736174 (\"task_2\" in ASCII), no kernel panic, no segfault. Compilation succeeded for both kernel and user. All acceptance criteria met.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB2-T4-20260527024600.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "WARN",
+      "schema_issue_count": 1,
+      "schema_issues": [
+        {
+          "code": "ambiguous_compile_exit_code",
+          "severity": "P2",
+          "message": "commands[1].cmd may record tee exit code instead of compiler exit code; use pipefail or PIPESTATUS"
+        }
+      ],
+      "release_gate_path": null,
+      "release_gate_status": null,
+      "queued_paths": [
+        "/srv/oslab/bridge/to_long/LAB2-T4-20260527024600.execute.json"
+      ],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260527_025225_processed_LAB2-T4-20260527024600.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB3-T5",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB3-T5-20260527030000.result.json",
+    "mtime": "2026-05-27 03:10:22 +0800",
+    "status": "PASS",
+    "summary": "Time accounting (utime/stime) successfully ported from LAB3-T3. compute_heavy: user_us=468914 kernel_us=85743 ratio=5.47:1 > 5:1. syscall_heavy: user_us=6781168 kernel_us=3817348 kernel>=user/2. Both tests VERIFIED. No kernel panic.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab3-t5/compile.log",
+      "/home/long/codeAgent/projects/lab3-t5/compile_user.log",
+      "/home/long/codeAgent/projects/lab3-t5/fsimg.log",
+      "/home/long/codeAgent/projects/lab3-t5/run_compute.log",
+      "/home/long/codeAgent/projects/lab3-t5/run_syscall.log",
+      "/home/long/codeAgent/projects/lab3-t5/qemu_compute.json",
+      "/home/long/codeAgent/projects/lab3-t5/qemu_syscall.json",
+      "/home/long/codeAgent/projects/lab3-t5/prompt_record.md"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB3-T5-20260527030000",
+      "machine_status": "DRAFT",
+      "long_status": "PASS",
+      "long_summary": "Time accounting (utime/stime) successfully ported from LAB3-T3. compute_heavy: user_us=468914 kernel_us=85743 ratio=5.47:1 > 5:1. syscall_heavy: user_us=6781168 kernel_us=3817348 kernel>=user/2. Both tests VERIFIED. No kernel panic.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB3-T5-20260527030000.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB3-T5-20260527030000/release_gate.json",
+      "release_gate_status": "DRAFT",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260527_031022_processed_LAB3-T5-20260527030000.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB4-T1",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB4-T1-20260527031800.result.json",
+    "mtime": "2026-05-27 03:19:37 +0800",
+    "status": "PASS",
+    "summary": "LAB4-T1 completed successfully. All 5 acceptance criteria verified: sbrk heap allocation, mmap anonymous mapping, mprotect PROT_READ SIGSEGV via fork, munmap free access SIGSEGV, and /proc/self/maps output. Compilation 0 warnings, runtime all tests PASS.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab4-t1/lab4_t1_vmm.c",
+      "/home/long/codeAgent/projects/lab4-t1/compile.log",
+      "/home/long/codeAgent/projects/lab4-t1/run.log",
+      "/home/long/codeAgent/projects/lab4-t1/prompt_record.md",
+      "/home/long/codeAgent/projects/lab4-t1/terminal_verification.md",
+      "/home/long/codeAgent/projects/lab4-t1/os_principle_analysis.md"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB4-T1-20260527031800",
+      "machine_status": "DRAFT",
+      "long_status": "PASS",
+      "long_summary": "LAB4-T1 completed successfully. All 5 acceptance criteria verified: sbrk heap allocation, mmap anonymous mapping, mprotect PROT_READ SIGSEGV via fork, munmap free access SIGSEGV, and /proc/self/maps output. Compilation 0 warnings, runtime all tests PASS.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB4-T1-20260527031800.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB4-T1-20260527031800/release_gate.json",
+      "release_gate_status": "DRAFT",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260527_031937_processed_LAB4-T1-20260527031800.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB2-T7",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB2-T7-20260525220700.result.json",
+    "mtime": "2026-05-25 22:15:54 +0800",
+    "status": "PASS",
+    "summary": "Exception diagnostics implemented in trap handler. Both store_fault and illegal_inst produce structured output (scause, sepc, stval, pid) and system continues to run good_app successfully. All 4 acceptance criteria met.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab2-t7/compile.log",
+      "/home/long/codeAgent/projects/lab2-t7/compile_user.log",
+      "/home/long/codeAgent/projects/lab2-t7/fsimg.log",
+      "/home/long/codeAgent/projects/lab2-t7/run.log",
+      "/home/long/codeAgent/projects/lab2-t7/run_illegal.log",
+      "/home/long/codeAgent/projects/lab2-t7/rCore-Tutorial-v3/terminal_verification.md",
+      "/home/long/codeAgent/projects/lab2-t7/rCore-Tutorial-v3/os_principle_analysis.md",
+      "/home/long/codeAgent/projects/lab2-t7/rCore-Tutorial-v3/prompt_record.md"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB2-T7-20260525220700",
+      "machine_status": "READY",
+      "long_status": "PASS",
+      "long_summary": "Exception diagnostics implemented in trap handler. Both store_fault and illegal_inst produce structured output (scause, sepc, stval, pid) and system continues to run good_app successfully. All 4 acceptance criteria met.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB2-T7-20260525220700.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB2-T7-20260525220700/release_gate.json",
+      "release_gate_status": "READY",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260525_221555_processed_LAB2-T7-20260525220700.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB3-T7",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB3-T7-20260525230400.result.json",
+    "mtime": "2026-05-25 23:08:58 +0800",
+    "status": "PASS",
+    "summary": "LAB3-T7 Kernel-Mode Interrupt Response: PASS. Kernel compiled with COMPILE_SUCCESS (EXIT_CODE=0), user test compiled with COMPILE_SUCCESS (EXIT_CODE=0). QEMU run showed 5524+ kernel-mode timer+device interrupts handled without crash. SIE enabled only in safe windows via intr_on/off, critical sections protected via UPIntrFreeCell nested masking pattern. All acceptance checks met.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab3-t7/rCore-Tutorial-v3/os/src/trap/context.rs",
+      "/home/long/codeAgent/projects/lab3-t7/rCore-Tutorial-v3/os/src/trap/mod.rs",
+      "/home/long/codeAgent/projects/lab3-t7/rCore-Tutorial-v3/os/src/sync/up.rs",
+      "/home/long/codeAgent/projects/lab3-t7/rCore-Tutorial-v3/terminal_verification.md",
+      "/home/long/codeAgent/projects/lab3-t7/rCore-Tutorial-v3/os_principle_analysis.md",
+      "/home/long/codeAgent/projects/lab3-t7/rCore-Tutorial-v3/prompt_record.md",
+      "/home/long/codeAgent/projects/lab3-t7/compile.log",
+      "/home/long/codeAgent/projects/lab3-t7/compile_user.log"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB3-T7-20260525230400",
+      "machine_status": "READY",
+      "long_status": "PASS",
+      "long_summary": "LAB3-T7 Kernel-Mode Interrupt Response: PASS. Kernel compiled with COMPILE_SUCCESS (EXIT_CODE=0), user test compiled with COMPILE_SUCCESS (EXIT_CODE=0). QEMU run showed 5524+ kernel-mode timer+device interrupts handled without crash. SIE enabled only in safe windows via intr_on/off, critical sections protected via UPIntrFreeCell nested masking pattern. All acceptance checks met.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB3-T7-20260525230400.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB3-T7-20260525230400/release_gate.json",
+      "release_gate_status": "READY",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260525_230858_processed_LAB3-T7-20260525230400.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB3-T8",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB3-T8-HUMAN-FIX-202605270317.result.json",
+    "mtime": "2026-05-27 03:18:35 +0800",
+    "status": "PASS",
+    "summary": "LAB3-T8 Kernel Task Lifecycle: PASS. Human-directed fix by 赵禹翔 added [ktask] resumed lifecycle event. Full lifecycle chain verified: created→running→preempted→resumed→exited. QEMU PASS: 5/5 lifecycle markers present, forbidden empty. Build EXIT_CODE=0.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab3-t8/rCore-Tutorial-v3/codex_lab3_t8_resumed_build.log",
+      "/home/long/codeAgent/projects/lab3-t8/rCore-Tutorial-v3/codex_lab3_t8_resumed_qemu.json",
+      "/home/long/codeAgent/projects/lab3-t8/rCore-Tutorial-v3/codex_lab3_t8_resumed_qemu.log",
+      "/home/long/codeAgent/projects/lab3-t8/rCore-Tutorial-v3/codex_lab3_t8_resumed_qemu.log.clean",
+      "/home/long/codeAgent/projects/lab3-t8/rCore-Tutorial-v3/os/src/task/processor.rs",
+      "/home/long/codeAgent/projects/lab3-t8/rCore-Tutorial-v3/os/src/task/kernel_task.rs",
+      "/home/long/codeAgent/projects/lab3-t8/rCore-Tutorial-v3/os/src/task/task.rs",
+      "/home/long/codeAgent/projects/lab3-t8/rCore-Tutorial-v3/os/src/task/context.rs"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB3-T8-HUMAN-FIX-202605270317",
+      "machine_status": "READY",
+      "long_status": "PASS",
+      "long_summary": "LAB3-T8 Kernel Task Lifecycle: PASS. Human-directed fix by 赵禹翔 added [ktask] resumed lifecycle event. Full lifecycle chain verified: created→running→preempted→resumed→exited. QEMU PASS: 5/5 lifecycle markers present, forbidden empty. Build EXIT_CODE=0.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB3-T8-HUMAN-FIX-202605270317.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB3-T8-HUMAN-FIX-202605270317/release_gate.json",
+      "release_gate_status": "READY",
+      "queued_paths": [],
+      "archive_paths": [],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB4-T2",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB4-T2-LAZY-PAGE-202605261228.result.json",
+    "mtime": "2026-05-26 12:33:08 +0800",
+    "status": "PASS",
+    "summary": "Lazy page allocation test completed. Program reserves 32MB virtual region via mmap(MAP_ANONYMOUS|MAP_PRIVATE), touches pages in phases (1MB,5MB,10MB,16MB). Evidence confirms: VMSize(35448KB) >> RSS(1552KB) after reservation (lazy allocation), RSS grows to 34576KB after full touch, minor faults increase from 74 to 8268, no swap used, system stable.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab4-t2/lab4_t2_lazy_page.c",
+      "/home/long/codeAgent/projects/lab4-t2/lab4_t2_lazy_page",
+      "/home/long/codeAgent/projects/lab4-t2/compile.log",
+      "/home/long/codeAgent/projects/lab4-t2/run.log",
+      "/home/long/codeAgent/projects/lab4-t2/analysis.md"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB4-T2-LAZY-PAGE-202605261228",
+      "machine_status": "DRAFT",
+      "long_status": "PASS",
+      "long_summary": "Lazy page allocation test completed. Program reserves 32MB virtual region via mmap(MAP_ANONYMOUS|MAP_PRIVATE), touches pages in phases (1MB,5MB,10MB,16MB). Evidence confirms: VMSize(35448KB) >> RSS(1552KB) after reservation (lazy allocation), RSS grows to 34576KB after full touch, minor faults increase from 74 to 8268, no swap used, system stable.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB4-T2-LAZY-PAGE-202605261228.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "WARN",
+      "schema_issue_count": 1,
+      "schema_issues": [
+        {
+          "code": "missing_build_success_marker",
+          "severity": "P2",
+          "message": "build.log_ref should contain COMPILE_SUCCESS for successful builds: /home/long/codeAgent/projects/lab4-t2/compile.log"
+        }
+      ],
+      "release_gate_path": null,
+      "release_gate_status": null,
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260526_123308_processed_LAB4-T2-LAZY-PAGE-202605261228.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB4-T4",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB4-T4-FINAL-202605270135.result.json",
+    "mtime": "2026-05-27 01:43:39 +0800",
+    "status": "PASS",
+    "summary": "LAB4-T4 Single Page-Table Mechanism: PASS. Clean template (lab3-t4 base, zero contamination). Single page-table implemented: from_elf() copies kernel mappings into user page table with U=0. BorrowMutError fixed. QEMU verification: Rust user shell, store_fault triggers SIGSEGV=11 kill, shell returns, no forbidden matches.",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab4-t4-clean/rCore-Tutorial-v3/codex_clean_final_build.log",
+      "/home/long/codeAgent/projects/lab4-t4-clean/rCore-Tutorial-v3/codex_clean_final_qemu.json",
+      "/home/long/codeAgent/projects/lab4-t4-clean/rCore-Tutorial-v3/codex_clean_final_qemu.log",
+      "/home/long/codeAgent/projects/lab4-t4-clean/rCore-Tutorial-v3/codex_clean_final_qemu.log.clean",
+      "/home/long/codeAgent/projects/lab4-t4-clean/rCore-Tutorial-v3/codex_formal_store_fault_qemu.json",
+      "/home/long/codeAgent/projects/lab4-t4-clean/rCore-Tutorial-v3/codex_formal_store_fault_qemu.log",
+      "/home/long/codeAgent/projects/lab4-t4-clean/rCore-Tutorial-v3/os/src/mm/memory_set.rs",
+      "/home/long/codeAgent/projects/lab4-t4-clean/rCore-Tutorial-v3/os/src/trap/mod.rs"
+    ],
+    "known_risks": [],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB4-T4-FINAL-202605270135",
+      "machine_status": "READY",
+      "long_status": "PASS",
+      "long_summary": "LAB4-T4 Single Page-Table Mechanism: PASS. Clean template (lab3-t4 base, zero contamination). Single page-table implemented: from_elf() copies kernel mappings into user page table with U=0. BorrowMutError fixed. QEMU verification: Rust user shell, store_fault triggers SIGSEGV=11 kill, shell returns, no forbidden matches.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB4-T4-FINAL-202605270135.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "PASS",
+      "schema_issue_count": 0,
+      "schema_issues": [],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB4-T4-FINAL-202605270135/release_gate.json",
+      "release_gate_status": "READY",
+      "queued_paths": [],
+      "archive_paths": [],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB5-T6",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB5-T6-SMP-MULTICORE-202605261243.result.json",
+    "mtime": "2026-05-26 13:05:56 +0800",
+    "status": "PARTIAL",
+    "summary": "SMP multi-core boot implemented and compiled; hart_start(1, 0x80200000, 0) returns SBI_SUCCESS=0; QEMU -smp 2 runs 180s without crash. HART 0 boots and enters scheduler. HART 1 symbol (secondary_start at 0x8020001a) confirmed present in binary. TASK_MANAGER and PROCESSORS protected by Spinlock. HART 1 console output not captured in QEMU virt serial log within timeout, limiting runtime verification.",
+    "build_status": "PASS",
+    "tests_status": "SKIPPED",
+    "runtime_status": "PARTIAL",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab5-t6/rCore-Tutorial-v3/compile_smp.log",
+      "/home/long/codeAgent/projects/lab5-t6/rCore-Tutorial-v3/run_smp.log",
+      "/home/long/codeAgent/projects/lab5-t6/rCore-Tutorial-v3/run_smp1.log",
+      "/home/long/codeAgent/projects/lab5-t6/rCore-Tutorial-v3/os/src/entry.asm",
+      "/home/long/codeAgent/projects/lab5-t6/rCore-Tutorial-v3/os/src/sbi.rs",
+      "/home/long/codeAgent/projects/lab5-t6/rCore-Tutorial-v3/os/src/main.rs",
+      "/home/long/codeAgent/projects/lab5-t6/rCore-Tutorial-v3/os/src/task/processor.rs",
+      "/home/long/codeAgent/projects/lab5-t6/rCore-Tutorial-v3/os/src/task/manager.rs"
+    ],
+    "known_risks": [
+      "HART 1 console output not captured — QEMU virt 16550a UART is single-device, concurrent writes from multiple HARTs may be lost or interleaved",
+      "hart_start SBI call is async per spec; HART 1 may start execution long after hart_start returns, beyond our 180s timeout window",
+      "RustSBI-QEMU alpha.2 may not fully support hart_start for virt machine — target HART may be held in STOPPED state until explicitly polled",
+      "UPIntrFreeCell still used in PROCESSOR/PID2PCB paths that aren't fully protected by the new per-hart PROCESSORS array"
+    ],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB5-T6-SMP-MULTICORE-202605261243",
+      "machine_status": "BLOCKED",
+      "long_status": "PARTIAL",
+      "long_summary": "SMP multi-core boot implemented and compiled; hart_start(1, 0x80200000, 0) returns SBI_SUCCESS=0; QEMU -smp 2 runs 180s without crash. HART 0 boots and enters scheduler. HART 1 symbol (secondary_start at 0x8020001a) confirmed present in binary. TASK_MANAGER and PROCESSORS protected by Spinlock. HART 1 console output not captured in QEMU virt serial log within timeout, limiting runtime verification.",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB5-T6-SMP-MULTICORE-202605261243.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "WARN",
+      "schema_issue_count": 2,
+      "schema_issues": [
+        {
+          "code": "agent_timeout",
+          "severity": "P2",
+          "message": "Long execution timed out; root manager must not replace it with local execution."
+        },
+        {
+          "code": "missing_build_success_marker",
+          "severity": "P2",
+          "message": "build.log_ref should contain COMPILE_SUCCESS for successful builds: /home/long/codeAgent/projects/lab5-t6/rCore-Tutorial-v3/compile_smp.log"
+        }
+      ],
+      "release_gate_path": null,
+      "release_gate_status": null,
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260526_130556_processed_LAB5-T6-SMP-MULTICORE-202605261243.execute.json",
+        "/srv/oslab/bridge/archive/20260526_124414_invalid_json_LAB5-T6-SMP-MULTICORE-202605261243.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB6-T8",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB6-T8-FINALIZE-202605262040.result.json",
+    "mtime": "2026-05-26 20:42:53 +0800",
+    "status": "PASS",
+    "summary": "LAB6-T8 Journaling and Crash Consistency: PASS. Human-directed fix resolved journal block metadata overlap (easy-fs layout shift), added WAL to alloc_inode/alloc_data. QEMU final run: status=PASS, all 4 markers satisfied (initproc, user_shell, Rust user shell, /**** APPS ****), 0 missing, 0 forbidden. System boots cleanly, user shell functional, fork/wait test passes. Recovery function has documented limitation (write-back not implemented).",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab6-t8/rCore-Tutorial-v3/README.md",
+      "/home/long/codeAgent/projects/lab6-t8/rCore-Tutorial-v3/codex_qemu_lab6_t8_final.json",
+      "/home/long/codeAgent/projects/lab6-t8/rCore-Tutorial-v3/codex_qemu_lab6_t8_final.raw.log.clean",
+      "/home/long/codeAgent/projects/lab6-t8/rCore-Tutorial-v3/codex_lab6_t8_intervention_summary.md",
+      "/home/long/codeAgent/projects/lab6-t8/rCore-Tutorial-v3/codex_force_os_build.log",
+      "/home/long/codeAgent/projects/lab6-t8/rCore-Tutorial-v3/codex_force_initproc.log",
+      "/home/long/codeAgent/projects/lab6-t8/rCore-Tutorial-v3/codex_easyfs_check.log",
+      "/home/long/codeAgent/projects/lab6-t8/rCore-Tutorial-v3/codex_rebuild.status"
+    ],
+    "known_risks": [
+      "Journal recovery incomplete: before-images written to log but not replayable to home locations (no block_id mapping)",
+      "open() hardcodes journal_blocks=8 offset; should read from disk in future"
+    ],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB6-T8-FINALIZE-202605262040",
+      "machine_status": "READY",
+      "long_status": "PASS",
+      "long_summary": "LAB6-T8 Journaling and Crash Consistency: PASS. Human-directed fix resolved journal block metadata overlap (easy-fs layout shift), added WAL to alloc_inode/alloc_data. QEMU final run: status=PASS, all 4 markers satisfied (initproc, user_shell, Rust user shell, /**** APPS ****), 0 missing, 0 forbidden. System boots cleanly, user shell functional, fork/wait test passes. Recovery function has documented limitation (write-back not implemented).",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB6-T8-FINALIZE-202605262040.result.json",
+      "long_result_owner": "long",
+      "long_result_source_valid": true,
+      "schema_verdict": "WARN",
+      "schema_issue_count": 1,
+      "schema_issues": [
+        {
+          "code": "missing_build_success_marker",
+          "severity": "P2",
+          "message": "build.log_ref should contain COMPILE_SUCCESS for successful builds: /home/long/codeAgent/projects/lab6-t8/rCore-Tutorial-v3/codex_force_os_build.log"
+        }
+      ],
+      "release_gate_path": "/root/dept_root/evidence/reports/LAB6-T8-FINALIZE-202605262040/release_gate.json",
+      "release_gate_status": "READY",
+      "queued_paths": [],
+      "archive_paths": [
+        "/srv/oslab/bridge/archive/20260526_204136_processed_LAB6-T8-FINALIZE-202605262040.execute.json"
+      ],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  },
+  {
+    "task_id": "LAB7-T5",
+    "found": true,
+    "latest_file": "/srv/oslab/bridge/from_long/LAB7-T5-202605270440.result.json",
+    "mtime": "2026-05-27 04:43:21 +0800",
+    "status": "PASS",
+    "summary": "LAB7-T5 信号机制 (sigaction/sigprocmask/sigreturn) 实现并验证通过。QEMU 运行 sigtest_simple，3/3 标记全部匹配，0 禁止项命中。",
+    "build_status": "PASS",
+    "tests_status": "PASS",
+    "runtime_status": "PASS",
+    "evidence_paths": [
+      "/home/long/codeAgent/projects/lab7-t5/lab7_t5_qemu_result.json",
+      "/home/long/codeAgent/projects/lab7-t5/lab7_t5_qemu.log",
+      "/home/long/codeAgent/projects/lab7-t5/lab7_t5_build.log"
+    ],
+    "known_risks": [
+      "make build 缺少 rust-objcopy，需要手动 objcopy 生成 os.bin",
+      "测试需要手动输入 sigtest_simple（未配置 initproc 自动启动）"
+    ],
+    "failure_code": null,
+    "task_status": {
+      "task_id": "LAB7-T5-202605270440",
+      "machine_status": "INVALID_BRIDGE_SOURCE",
+      "long_status": "PASS",
+      "long_summary": "LAB7-T5 信号机制 (sigaction/sigprocmask/sigreturn) 实现并验证通过。QEMU 运行 sigtest_simple，3/3 标记全部匹配，0 禁止项命中。",
+      "failure_code": null,
+      "long_result_path": "/srv/oslab/bridge/from_long/LAB7-T5-202605270440.result.json",
+      "long_result_owner": "root",
+      "long_result_source_valid": false,
+      "schema_verdict": "FAIL",
+      "schema_issue_count": 4,
+      "schema_issues": [
+        {
+          "code": "wrong_file_owner",
+          "severity": "P1",
+          "message": "Bridge result files in from_long must be owned by long, got owner=root"
+        },
+        {
+          "code": "pass_without_commands",
+          "severity": "P1",
+          "message": "PASS result must include command evidence"
+        },
+        {
+          "code": "pass_with_error_marker",
+          "severity": "P1",
+          "message": "PASS result contains error marker: rate limit"
+        },
+        {
+          "code": "missing_build_success_marker",
+          "severity": "P2",
+          "message": "build.log_ref should contain COMPILE_SUCCESS for successful builds: lab7_t5_build.log"
+        }
+      ],
+      "release_gate_path": null,
+      "release_gate_status": null,
+      "queued_paths": [],
+      "archive_paths": [],
+      "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+    }
+  }
+]

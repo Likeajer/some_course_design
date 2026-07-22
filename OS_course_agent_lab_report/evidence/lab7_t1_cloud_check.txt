@@ -1,0 +1,49 @@
+﻿FILES
+2026-05-25 21:43:00 +0800 /srv/oslab/bridge/from_long/LAB7-T1-20260525214100.result.json
+2026-05-24 15:57:29 +0800 /srv/oslab/bridge/from_long/LAB7-T1-20260524155400.result.json
+2026-05-24 14:01:36 +0800 /srv/oslab/bridge/from_long/LAB7-T1-20260524135857.result.json
+
+LATEST /srv/oslab/bridge/from_long/LAB7-T1-20260525214100.result.json
+schema_version: oslab.bridge.v1
+task_id: LAB7-T1-20260525214100
+stage: execute_result
+from_department: long
+to_department: root
+status: PASS
+summary: All 4 IPC demos (PIPE, SHM, SEM, MQ) compiled and ran successfully with labeled outputs. All IPC resources properly cleaned up via unlink calls.
+failure_code: None
+
+BUILD
+{
+  "status": "PASS",
+  "warnings": [],
+  "log_ref": "/home/long/codeAgent/projects/lab7-t1/compile.log"
+}
+
+TESTS
+{
+  "status": "PASS",
+  "passed": 4,
+  "failed": 0,
+  "log_ref": "/home/long/codeAgent/projects/lab7-t1/run.log"
+}
+
+RUNTIME
+{
+  "status": "PASS",
+  "notes": [
+    "All 4 labeled outputs present: [PIPE], [SHM], [SEM], [MQ]",
+    "All IPC resources unlinked: shm_unlink, sem_unlink, mq_unlink",
+    "setbuf used to prevent output interleaving"
+  ]
+}
+
+COMMANDS
+- 0 Compile IPC demo with mqueue support
+  cmd: gcc -Wall -Wextra -O2 -lrt -o lab7_t1_ipc lab7_t1_ipc.c
+  log: /home/long/codeAgent/projects/lab7-t1/compile.log
+- 0 Run IPC demo showing all 4 labeled outputs
+  cmd: ./lab7_t1_ipc
+  log: /home/long/codeAgent/projects/lab7-t1/run.log
+
+EVIDENCE

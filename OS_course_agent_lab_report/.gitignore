@@ -1,0 +1,27 @@
+# Local and generated noise
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+
+# Secrets and credentials
+*.pem
+*.key
+.env
+.env.*
+id_rsa*
+known_hosts
+
+# Report source/materials intentionally not published
+*.tex
+*.aux
+*.log
+*.out
+*.toc
+*.zip
+*.tgz
+*.tar.gz
+*.docx
+*.pptx
+
+# Keep the public package focused on the final PDF and engineering structure.

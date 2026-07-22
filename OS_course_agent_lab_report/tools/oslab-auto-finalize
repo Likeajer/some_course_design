@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Automatically finalize root deliverables after valid long bridge results."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+
+FROM_LONG = Path("/srv/oslab/bridge/from_long")
+RUN_DIR = Path("/srv/oslab/bridge/run")
+LOG_DIR = Path("/srv/oslab/bridge/logs")
+LOG_FILE = LOG_DIR / "root-auto-finalize.log"
+STATE_FILE = RUN_DIR / ".auto-finalize-state.json"
+
+
+def log(message: str) -> None:
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+    with LOG_FILE.open("a", encoding="utf-8") as handle:
+        handle.write(f"{ts} {message}\n")
+
+
+def read_json(path: Path) -> dict[str, Any] | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN] could not read json path={path}: {exc}")
+        return None
+
+
+def load_state() -> dict[str, Any]:
+    data = read_json(STATE_FILE)
+    return data if isinstance(data, dict) else {}
+
+
+def save_state(state: dict[str, Any]) -> None:
+    RUN_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = STATE_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(STATE_FILE)
+
+
+def fingerprint(path: Path) -> str:
+    st = path.stat()
+    return f"{st.st_mtime_ns}:{st.st_size}"
+
+
+def run_json(cmd: list[str], timeout: int = 120) -> tuple[int, dict[str, Any] | None, str, str]:
+    proc = subprocess.run(cmd, text=True, capture_output=True, check=False, timeout=timeout)
+    data: dict[str, Any] | None = None
+    if proc.stdout.strip():
+        try:
+            data = json.loads(proc.stdout)
+        except Exception as exc:  # noqa: BLE001
+            log(f"[WARN] command returned non-json cmd={cmd!r}: {exc}; stdout={proc.stdout[:300]!r}")
+    return proc.returncode, data, proc.stdout, proc.stderr
+
+
+def task_id_from_result(path: Path) -> str | None:
+    data = read_json(path)
+    if not data:
+        return None
+    task_id = data.get("task_id")
+    if not isinstance(task_id, str) or not task_id.strip():
+        log(f"[WARN] result missing task_id path={path}")
+        return None
+    return task_id
+
+
+def acquire_lock(task_id: str) -> Path | None:
+    lock_dir = RUN_DIR / f".autofinalize_{task_id}.lock"
+    try:
+        lock_dir.mkdir(parents=True)
+        (lock_dir / "pid").write_text(str(os.getpid()), encoding="utf-8")
+        return lock_dir
+    except FileExistsError:
+        pid_file = lock_dir / "pid"
+        try:
+            pid_text = pid_file.read_text(encoding="utf-8").strip()
+            pid = int(pid_text)
+            os.kill(pid, 0)
+            return None
+        except ProcessLookupError:
+            log(f"[WARN] removing stale lock task_id={task_id} lock={lock_dir}")
+            release_lock(lock_dir)
+            try:
+                lock_dir.mkdir(parents=True)
+                pid_file.write_text(str(os.getpid()), encoding="utf-8")
+                return lock_dir
+            except FileExistsError:
+                return None
+        except Exception as exc:  # noqa: BLE001
+            log(f"[WARN] lock check failed task_id={task_id} lock={lock_dir}: {exc}")
+        return None
+
+
+def release_lock(lock_dir: Path | None) -> None:
+    if not lock_dir:
+        return
+    try:
+        for child in lock_dir.iterdir():
+            child.unlink()
+        lock_dir.rmdir()
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN] failed to remove lock={lock_dir}: {exc}")
+
+
+def should_finalize(status: dict[str, Any]) -> tuple[bool, str]:
+    if not status.get("long_result_source_valid"):
+        return False, "invalid_source"
+    if status.get("release_gate_status") == "READY":
+        return False, "already_ready"
+    if status.get("machine_status") == "LONG_PASS_NEEDS_ROOT_FINALIZE":
+        return True, "long_pass_needs_finalize"
+    if status.get("long_status") == "PASS" and status.get("schema_verdict") == "PASS" and not status.get("release_gate_status"):
+        return True, "pass_without_gate"
+    return False, str(status.get("machine_status") or "not_ready_for_finalize")
+
+
+def finalize_task(task_id: str) -> str:
+    lock = acquire_lock(task_id)
+    if lock is None:
+        log(f"[INFO] skip task_id={task_id} reason=locked")
+        return "locked"
+    try:
+        code, status, _, stderr = run_json(["oslab-task-status", task_id, "--json"], timeout=90)
+        if code not in (0, 1) or not status:
+            log(f"[WARN] status unavailable task_id={task_id} code={code} stderr={stderr[:300]!r}")
+            return "status_unavailable"
+
+        ok, reason = should_finalize(status)
+        if not ok:
+            log(f"[DEBUG] skip task_id={task_id} reason={reason}")
+            return reason
+
+        log(f"[INFO] finalize start task_id={task_id} reason={reason}")
+        fin_code, fin, stdout, fin_stderr = run_json(["oslab-root-finalize", task_id, "--json"], timeout=240)
+        if fin:
+            log(
+                "[INFO] finalize done "
+                f"task_id={task_id} code={fin_code} final_status={fin.get('final_status')} "
+                f"blocking={fin.get('blocking_issues', [])}"
+            )
+            return str(fin.get("final_status") or f"finalize_code_{fin_code}")
+        else:
+            log(
+                "[ERROR] finalize failed "
+                f"task_id={task_id} code={fin_code} stdout={stdout[:500]!r} stderr={fin_stderr[:500]!r}"
+            )
+            return f"finalize_failed_{fin_code}"
+    except subprocess.TimeoutExpired as exc:
+        log(f"[ERROR] timeout task_id={task_id} cmd={exc.cmd!r}")
+        return "timeout"
+    finally:
+        release_lock(lock)
+
+
+def scan_once() -> int:
+    state = load_state()
+    changed = False
+    count = 0
+    for result_path in sorted(FROM_LONG.glob("*.result.json"), key=lambda item: item.stat().st_mtime):
+        fp = fingerprint(result_path)
+        key = str(result_path)
+        cached = state.get(key)
+        if isinstance(cached, dict) and cached.get("fingerprint") == fp:
+            continue
+        task_id = task_id_from_result(result_path)
+        if not task_id:
+            continue
+        outcome = finalize_task(task_id)
+        state[key] = {
+            "task_id": task_id,
+            "fingerprint": fp,
+            "last_outcome": outcome,
+            "checked_at": datetime.now(timezone.utc).isoformat(),
+        }
+        changed = True
+        count += 1
+    if changed:
+        save_state(state)
+    return count
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--once", action="store_true", help="Scan once and exit")
+    parser.add_argument("--poll-interval", type=float, default=5.0)
+    args = parser.parse_args()
+
+    log("[INFO] root auto-finalize started")
+    while True:
+        scan_once()
+        if args.once:
+            return 0
+        time.sleep(max(args.poll_interval, 1.0))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

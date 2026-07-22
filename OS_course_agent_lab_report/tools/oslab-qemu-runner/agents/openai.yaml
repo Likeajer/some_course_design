@@ -1,0 +1,4 @@
+interface:
+  display_name: "OSLab QEMU Runner"
+  short_description: "Deterministic rCore QEMU runner for OS lab validation."
+  default_prompt: "Use oslab-qemu-runner to execute rCore QEMU tests with hard timeouts, captured logs, and marker checks."

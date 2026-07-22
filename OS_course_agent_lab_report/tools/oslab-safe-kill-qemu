@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Safely terminate lingering QEMU instances without matching this helper command.
+# Raw `pkill -f qemu-system-riscv64` can SIGKILL the shell that contains the pattern.
+mapfile -t pids < <(pgrep -u "${USER:-$(id -un)}" -f '[q]emu-system-riscv64' || true)
+if ((${#pids[@]} == 0)); then
+  echo "NO_QEMU_PROCESSES"
+  exit 0
+fi
+printf 'KILL_QEMU_PIDS=%s\n' "${pids[*]}"
+kill -TERM "${pids[@]}" 2>/dev/null || true
+sleep 1
+mapfile -t survivors < <(pgrep -u "${USER:-$(id -un)}" -f '[q]emu-system-riscv64' || true)
+if ((${#survivors[@]} > 0)); then
+  printf 'KILL_QEMU_SURVIVORS=%s\n' "${survivors[*]}"
+  kill -KILL "${survivors[@]}" 2>/dev/null || true
+fi
+echo "QEMU_CLEANUP_DONE"

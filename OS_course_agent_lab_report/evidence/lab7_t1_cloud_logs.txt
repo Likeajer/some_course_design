@@ -1,0 +1,205 @@
+﻿PWD_CHECK
+total 76
+drwxrwxr-x  2 long long  4096 May 25 21:42 .
+drwxrwxr-x 45 long long  4096 May 27 15:37 ..
+-rw-rw-r--  1 long long  2596 May 24 14:01 analysis.md
+-rw-rw-r--  1 long long    28 May 25 21:42 compile.log
+-rw-rw-r--  1 long long  2321 May 25 21:42 ipc_analysis.md
+-rwxrwxr-x  1 long long 17080 May 24 14:00 lab7_t1
+-rw-rw-r--  1 long long  2897 May 24 14:00 lab7_t1.c
+-rwxrwxr-x  1 long long 17520 May 25 21:42 lab7_t1_ipc
+-rw-rw-r--  1 long long  3317 May 25 21:42 lab7_t1_ipc.c
+-rw-rw-r--  1 long long   954 May 25 21:42 prompt_record.md
+-rw-rw-r--  1 long long   302 May 25 21:42 run.log
+
+COMPILE_LOG_TAIL
+EXIT_CODE=0
+COMPILE_SUCCESS
+
+RUN_LOG
+=== LAB7-T1 IPC Demo ===
+
+[PIPE] Parent received: Hello from child via PIPE
+
+[SHM] Child read from shared memory: Hello from parent via SHM
+
+[SEM] Parent posting to semaphore
+[SEM] Child woke up after sem_wait
+
+[MQ] Parent received via MQ: Hello from parent via MQ
+
+All IPC demos completed.
+RUN_EXIT=0
+
+SOURCE_HEAD
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <string.h>
+#include <sys/wait.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <semaphore.h>
+#include <fcntl.h>
+#include <mqueue.h>
+#include <errno.h>
+
+void demo_pipe() {
+    int fd[2];
+    if (pipe(fd) == -1) { perror("pipe"); exit(1); }
+    pid_t p = fork();
+    if (p == -1) { perror("fork"); exit(1); }
+    if (p == 0) {
+        close(fd[0]);
+        const char *msg = "Hello from child via PIPE";
+        if (write(fd[1], msg, strlen(msg) + 1) == -1) { perror("write"); }
+        close(fd[1]);
+        exit(0);
+    }
+    close(fd[1]);
+    char buf[128] = {0};
+    if (read(fd[0], buf, sizeof(buf)) == -1) { perror("read"); }
+    close(fd[0]);
+    wait(NULL);
+    printf("[PIPE] Parent received: %s\n", buf);
+}
+
+void demo_shm() {
+    const char *name = "/lab7_t1_shm";
+    int fd = shm_open(name, O_CREAT | O_RDWR, 0666);
+    if (fd == -1) {
+        perror("shm_open");
+        exit(1);
+    }
+    if (ftruncate(fd, 128) == -1) {
+        perror("ftruncate");
+        close(fd);
+        exit(1);
+    }
+    void *ptr = mmap(NULL, 128, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+    if (ptr == MAP_FAILED) {
+        perror("mmap");
+        close(fd);
+        exit(1);
+    }
+    pid_t p = fork();
+    if (p == -1) { perror("fork"); exit(1); }
+    if (p == 0) {
+        sleep(1);
+        printf("[SHM] Child read from shared memory: %s\n", (char *)ptr);
+        munmap(ptr, 128);
+        close(fd);
+        exit(0);
+    }
+    strcpy(ptr, "Hello from parent via SHM");
+    munmap(ptr, 128);
+    close(fd);
+    wait(NULL);
+    shm_unlink(name);
+}
+
+void demo_sem() {
+    const char *name = "/lab7_t1_sem";
+    sem_t *sem = sem_open(name, O_CREAT, 0666, 0);
+    if (sem == SEM_FAILED) {
+        perror("sem_open");
+        exit(1);
+    }
+    pid_t p = fork();
+    if (p == -1) { perror("fork"); exit(1); }
+    if (p == 0) {
+        sem_wait(sem);
+        printf("[SEM] Child woke up after sem_wait\n");
+        sem_close(sem);
+        exit(0);
+    }
+    printf("[SEM] Parent posting to semaphore\n");
+    sem_post(sem);
+    sem_close(sem);
+    wait(NULL);
+    sem_unlink(name);
+}
+
+void demo_mq() {
+    struct mq_attr attr;
+    attr.mq_flags = 0;
+    attr.mq_maxmsg = 10;
+    attr.mq_msgsize = 128;
+    attr.mq_curmsgs = 0;
+
+    const char *name = "/lab7_t1_mq";
+    mqd_t mq = mq_open(name, O_CREAT | O_RDWR, 0666, &attr);
+    if (mq == (mqd_t)-1) {
+        perror("mq_open");
+        exit(1);
+    }
+    pid_t p = fork();
+    if (p == -1) { perror("fork"); exit(1); }
+    if (p == 0) {
+        char buf[128];
+        memset(buf, 0, sizeof(buf));
+        ssize_t n = mq_receive(mq, buf, sizeof(buf), NULL);
+        if (n >= 0) {
+            printf("[MQ] Parent received via MQ: %s\n", buf);
+        } else {
+            perror("mq_receive");
+        }
+        mq_close(mq);
+        exit(0);
+    }
+    const char *msg = "Hello from parent via MQ";
+    mq_send(mq, msg, strlen(msg) + 1, 0);
+    wait(NULL);
+    mq_close(mq);
+    mq_unlink(name);
+}
+
+int main() {
+    setbuf(stdout, NULL);
+    printf("=== LAB7-T1 IPC Demo ===\n\n");
+    
+    demo_pipe();
+    printf("\n");
+    
+    demo_shm();
+    printf("\n");
+    
+    demo_sem();
+    printf("\n");
+    
+    demo_mq();
+    printf("\n");
+    
+    printf("All IPC demos completed.\n");
+    return 0;
+}
+MARKER_COUNTS
+[PIPE] 1
+[SHM] 1
+[SEM] 2
+[MQ] 1
+All IPC demos completed 1
+RUN_EXIT=0 1
+EXIT_CODE=0 0
+
+TASK_STATUS_ROOT
+{
+  "task_id": "LAB7-T1-20260525214100",
+  "machine_status": "READY",
+  "long_status": "PASS",
+  "long_summary": "All 4 IPC demos (PIPE, SHM, SEM, MQ) compiled and ran successfully with labeled outputs. All IPC resources properly cleaned up via unlink calls.",
+  "failure_code": null,
+  "long_result_path": "/srv/oslab/bridge/from_long/LAB7-T1-20260525214100.result.json",
+  "long_result_owner": "long",
+  "long_result_source_valid": true,
+  "schema_verdict": "PASS",
+  "schema_issue_count": 0,
+  "schema_issues": [],
+  "release_gate_path": "/root/dept_root/evidence/reports/LAB7-T1-20260525214100/release_gate.json",
+  "release_gate_status": "READY",
+  "queued_paths": [],
+  "archive_paths": [
+    "/srv/oslab/bridge/archive/20260525_214300_processed_LAB7-T1-20260525214100.execute.json"
+  ],
+  "status_rule": "Only release_gate_status=READY may be reported to the user as READY. from_long results must be owned by long and declare long -> root."
+}
